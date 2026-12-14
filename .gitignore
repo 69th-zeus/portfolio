@@ -1,0 +1,5 @@
+# Raw screen recordings: hosted on YouTube, too large for GitHub (100 MB file limit)
+/*.mp4
+
+# Original full-size art from the image model; the site uses the optimised copies in static/img
+/assets-src/

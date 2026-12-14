@@ -1,420 +1,451 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="static/css/style.css" />
-    <style type="text/css">
-      /* Default cursor everywhere */
-      body,
-      * {
-        cursor: url("data:image/x-icon;base64,AAACAAEAICAAAAEAAgCoEAAAFgAAACgAAAAgAAAAQAAAAAEAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP8AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP96enr/enp6/3p6ev96enr/AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/3p6ev96enr/enp6/3p6ev8AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/enp6/3p6ev+8vLz/vLy8/7y8vP+8vLz/AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP96enr/enp6/7y8vP+8vLz/vLy8/7y8vP8AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/vLy8/7y8vP/////+/////ry8vP+8vLz/AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+8vLz/vLy8//////7////+vLy8/7y8vP8AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/vLy8/7y8vP+8vLz/vLy8/7y8vP+8vLz/vLy8/7y8vP+8vLz/vLy8/wAAAP8AAAD//////v////7////+/////ry8vP+8vLz/AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP+8vLz/vLy8/7y8vP+8vLz/vLy8/7y8vP+8vLz/vLy8/7y8vP+8vLz/AAAA/wAAAP/////+/////v////7////+vLy8/7y8vP8AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP+8vLz/vLy8/7y8vP+8vLz//////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/7y8vP+8vLz/vLy8/7y8vP/////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////4AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/3p6ev96enr/vLy8/7y8vP+8vLz/vLy8//////7////+/////v////7////+/////v////7////+/////v////7////+/////gAAAP8AAAD//////v////7////+/////gAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/enp6/3p6ev+8vLz/vLy8/7y8vP+8vLz//////v////7////+/////v////7////+/////v////7////+/////v////7////+AAAA/wAAAP/////+/////v////7////+AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP96enr/enp6/3p6ev96enr/vLy8/7y8vP/////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////gAAAP8AAAD/AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/3p6ev96enr/enp6/3p6ev+8vLz/vLy8//////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+AAAA/wAAAP8AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/AAAA/wAAAP+8vLz/vLy8//////7////+/////v////7////+/////v////7////+VVVV/1VVVf/////+/////v////7////+/////v////4AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP8AAAD/AAAA/7y8vP+8vLz//////v////7////+/////v////7////+/////v////5VVVX/VVVV//////7////+/////v////7////+/////gAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/7y8vP+8vLz//////v////7////+/////v////7////+/////v////5VVVX/VVVV//////7////+/////v////5VVVX/VVVV//////7////+AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/vLy8/7y8vP/////+/////v////7////+/////v////7////+/////lVVVf9VVVX//////v////7////+/////lVVVf9VVVX//////v////4AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/vLy8/7y8vP/////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////lVVVf9VVVX//////v////7////+/////gAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP+8vLz/vLy8//////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+VVVV/1VVVf/////+/////v////7////+AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP+8vLz/vLy8//////7////+/////v////7////+/////v////7////+AAAA/wAAAP+8vLz/vLy8//////7////+/////v////7////+/////v////7////+AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/7y8vP+8vLz//////v////7////+/////v////7////+/////v////4AAAD/AAAA/7y8vP+8vLz//////v////7////+/////v////7////+/////v////4AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD//////v////7////+/////v////7////+AAAA/wAAAP8AAAD/AAAA/7y8vP+8vLz//////v////4AAAD/AAAA/7y8vP+8vLz//////v////7////+/////gAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP/////+/////v////7////+/////v////4AAAD/AAAA/wAAAP8AAAD/vLy8/7y8vP/////+/////gAAAP8AAAD/vLy8/7y8vP/////+/////v////7////+AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA//////7////+/////v////4AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/vLy8/7y8vP/////+/////v////7////+AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD//////v////7////+/////gAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/AAAA/wAAAP+8vLz/vLy8//////7////+/////v////4AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/AAAA/wAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////w////8P///8A////AP///wA///8AP//AAA//wAAP/wAAA/8AAAP8AAAA/AAAAPAAAADwAAAA8AAAA/AAAAPwAAAP8AAAD/AAAA/wAAAPwAAAD8AAAA8AAAA/AAAAPwAAAD8AAAA/APAA/wDwAP/D/wP/w/8D//////8="),
-          auto !important;
-      }
-    </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Press+Start+2P&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <!-- Main translucent overlay -->
-    <div class="overlay">
-      <div class="container">
-        <div class="video-box">
-          <video autoplay muted loop>
-            <source src="static/videos/landing_page_guy.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <h1>An Average Day</h1>
-        </div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayush Kumar Gupta · ML, Agentic AI &amp; AI Filmmaking</title>
+  <meta name="description" content="Ayush Kumar Gupta, final-year CSE at NIT Uttarakhand. LLM pipelines, self-learning eval loops, and tools for AI filmmaking." />
+  <meta name="theme-color" content="#ECE6DA" />
+  <link rel="icon" href="static/img/mark.svg" type="image/svg+xml" />
 
-        <div class="intro-box">
-          <h1>Hello, I’m Ayush</h1>
-          <p>
-            A Computer Science student at the National Institute of Technology,
-            Uttarakhand. I am currently spending my time trying to make sense of
-            the world through data. I have a passion for machine learning, data
-            science and Artificial Intelligence.
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ayush Kumar Gupta · ML, Agentic AI & AI Filmmaking" />
+  <meta property="og:description" content="LLM pipelines, self-learning eval loops, and tools for AI filmmaking." />
+  <meta property="og:url" content="https://69th-zeus.github.io/portfolio/" />
+  <meta property="og:image" content="https://69th-zeus.github.io/portfolio/static/img/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-            <br /><br />
+  <link rel="preload" href="static/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="static/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="static/img/hero-knight.webp" as="image" />
+  <link rel="stylesheet" href="static/css/site.css" />
+  <script src="static/js/site.js" defer></script>
+</head>
 
-            My toolkit for this is a heavy dose of Python and its army of data
-            libraries like pandas, scikit-learn, and PyTorch. I spend most of my
-            time persuading them to turn messy data into clean insights, and
-            occasionally, they listen. My curiosity even led me to build a GPT
-            model from scratch, mainly to peek behind the curtain of modern AI.
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-            <br /><br />
+  <!-- ───────────── Top bar ───────────── -->
+  <header class="topbar">
+    <a class="mark" href="#top" aria-label="Ayush Kumar Gupta, back to top">
+      <span class="mark-box">AKG</span>
+      <span class="mark-sub" aria-hidden="true"><span class="quest-ch">Ch. 00</span> <span class="quest-title">Title</span></span>
+    </a>
 
-            When I’m not wrangling data or training models, I unwind by building
-            and playing retro games, which is a welcome reminder that not all
-            code has to predict the global economy. Sometimes you just need to
-            make a pixelated character jump correctly. 🦘
-          </p>
-        </div>
-      </div>
+    <nav class="chapters" aria-label="Chapters">
+      <ol>
+        <li><a href="#work"><kbd>1</kbd>Work</a></li>
+        <li><a href="#projects"><kbd>2</kbd>Projects</a></li>
+        <li><a href="#loadout"><kbd>3</kbd>Loadout</a></li>
+        <li><a href="#record"><kbd>4</kbd>Record</a></li>
+        <li><a href="#resume"><kbd>5</kbd>Resume</a></li>
+        <li><a href="#about"><kbd>6</kbd>About</a></li>
+        <li><a href="#contact"><kbd>7</kbd>Credits</a></li>
+      </ol>
+    </nav>
 
-      <br /><br />
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="chapter-select">
+      <span>Chapters</span><kbd>M</kbd>
+    </button>
+    <span class="quest-bar" aria-hidden="true"></span>
+  </header>
 
-      <div class="button-box">
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#coding">Coding Website Profiles</a>
-        <a href="#education">Education</a>
-        <a href="#resume">Resume</a>
-        <a href="#about">About Myself</a>
-        <a href="#contact">Contact Me</a>
-      </div>
-
-      <!-- Sections -->
-      <section id="skills">
-        <h2>Skills</h2>
-
-        <div class="skills-entry">
-          <h3>> Languages -</h3>
-          <p>Python, Java, C, HTML, CSS, SQL</p>
-        </div>
-        <div class="skills-entry">
-          <h3>> Libraries and Frameworks -</h3>
-          <p>
-            pandas, NumPy, scikit-learn, Streamlit, Matplotlib, Seaborn, Plotly
-            Express, PyTorch, Flask
-          </p>
-        </div>
-        <div class="skills-entry">
-          <h3>> Data & Machine Learning -</h3>
-          <p>
-            Statistics, Data Collection, Cleaning, Visualization, Feature
-            Engineering, Neural Models, Regression and Classification Models
-          </p>
-        </div>
-        <div class="skills-entry">
-          <h3>> Tools And Technologies -</h3>
-          <p>Git, GitHub, Jupyter, Google Colab, VS Code</p>
-        </div>
-        <div class="skills-entry">
-          <h3>> Relevant Course Work -</h3>
-          <p>
-            DSA, Operating Systems, DBMS, Networking, Network Security, Software
-            Engineering
-          </p>
-        </div>
-      </section>
-
-      <section id="projects">
-        <h2>Projects</h2>
-        <div class="project">
-          <div class="left1">
-            <div class="logo">
-              <img src="static/images/financial.png" alt="financial pic" />
-            </div>
-            <br />
-            <div class="button-box-b">
-              <a
-                href="https://fundamental-analysis-by-69th-zeus.streamlit.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Project</a
-              >
-            </div>
-          </div>
-          <div class="right">
-            <h3>Financial Summary Dashboard</h3>
-            <p>
-              A project where I combined coding + finance. The dashboard lets
-              anyone enter a stock ticker and instantly see 40+ financial
-              metrics, from simple ones like Revenue to more complex ones like
-              Piotroski F-Score. <br /><br />
-              What makes it special is “Dummy Mode” — a feature that breaks down
-              every metric in simple terms, with formulas and real-world
-              analogies, so even non-finance people can understand. <br /><br />
-              It’s live on Streamlit Cloud, so anyone can try it out!
-            </p>
-          </div>
-        </div>
-        <br /><br />
-        <hr />
-        <br /><br />
-        <div class="project reverse">
-          <div class="left1">
-            <div class="logo">
-              <img src="static/images/credit_risk.png" alt="2d game pic" />
-            </div>
-            <br />
-            <div class="button-box-r">
-              <a
-                href="https://github.com/69th-zeus/2d-platformer-game"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Project</a
-              >
-            </div>
-          </div>
-          <div class="right">
-            <h3>Credit Risk Model</h3>
-            <p>
-              Built a credit risk simulation framework in Python, implementing
-              the Expected Loss model (PD × LGD × EAD) across 10,000+ loans with
-              a 95% confidence interval. <br />
-              <br />
-              Trained and benchmarked Logistic Regression, Decision Tree, and
-              XGBoost models with AUC/ROC evaluation. Engineered 25+ features
-              from demographic and financial data to improve prediction
-              accuracy. <br /><br />
-              Project completed as part of an applied credit risk modeling
-              course.
-            </p>
-          </div>
-        </div>
-        <br /><br />
-        <hr />
-        <br /><br />
-        <div class="project">
-          <div class="left1">
-            <div class="logo">
-              <img src="static/images/gpt2.png" alt="gpt pic" />
-            </div>
-            <br />
-            <div class="button-box-y">
-              <a
-                href="https://github.com/69th-zeus/gpt-2"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Project</a
-              >
-            </div>
-          </div>
-          <div class="right">
-            <h3>GPT-2 LLM from scratch</h3>
-            <p>
-              Implemented the GPT-2 architecture from scratch in Python/PyTorch,
-              covering multi-head attention, transformer blocks, and positional
-              encodings. <br /><br />
-              Leveraged OpenAI’s pretrained weights to validate implementation
-              and perform text generation tasks. Strengthened understanding of
-              transformer internals, transfer learning, and large-scale NLP
-              model design. <br /><br />
-              This was done by following the book "Build an LLM from Scratch" by
-              Sebastian Raschka
-            </p>
-          </div>
-        </div>
-        <br /><br />
-        <hr />
-        <br /><br />
-        <div class="project reverse">
-          <div class="left1">
-            <div class="logo">
-              <img src="static/images/2dgame.png" alt="2d Game Pic" />
-            </div>
-            <br />
-            <div class="button-box-c">
-              <a
-                class="btn-blue"
-                href="https://github.com/69th-zeus/credit-risk-model"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Project</a
-              >
-            </div>
-          </div>
-          <div class="right">
-            <h3>2D Platformer Game</h3>
-            <p>
-              Developed a side-scrolling 2D platformer in Python using Pygame.
-              Implemented core mechanics such as character movement, collision
-              detection, enemies, and level design. <br />
-              <br />
-              Built as a passion project by following YouTube tutorials,
-              combining creativity with coding to design a playable game.
-            </p>
-          </div>
-        </div>
-        <br /><br />
-        <hr />
-        <br /><br />
-        <div class="project">
-          <div class="left1">
-            <div class="logo">
-              <img src="static/images/college.png" alt="college pic" />
-            </div>
-            <br />
-            <div class="button-box-g">
-              <a
-                class="btn-blue"
-                href="https://college-recommender-by-69th-zeus.streamlit.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View Project</a
-              >
-            </div>
-          </div>
-          <div class="right">
-            <h3>JEE College Recommender</h3>
-            <p>
-              I built this project as a tool to help students figure out their
-              college options. Used admission data from 2021–2024. <br /><br />
-              I cleaned and structured it into a working recommender system for
-              JEE ranks. The tool suggests possible colleges based on input rank
-              and preferences. <br /><br />
-              NEET data isn’t included yet, but I plan to add it in future
-              updates.
-            </p>
-          </div>
-        </div>
-        <br /><br />
-        <br /><br />
-      </section>
-      <section id="coding">
-        <h2>Coding Website Profiles</h2>
-        <div class="profile">
-          <div class="left">
-            <div class="logo">
-              <img src="static/images/leetcode_logo.png" alt="Leetcode Logo" />
-            </div>
-            <div class="button-box-g">
-              <a
-                href="https://leetcode.com/u/69th_zeus/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Leetcode</a
-              >
-            </div>
-          </div>
-          <div class="right">
-            <p>
-              I spend time on LeetCode regularly to sharpen my problem-solving
-              skills. Solved 250+ problems so far, and still counting <br />
-              <br />
-              My current rating is 1560. I began competing in contests a few
-              months ago and am focused on consistent improvement.
-            </p>
-          </div>
-        </div>
-        <br /><br />
-        <hr />
-        <br /><br />
-        <div class="profile reverse">
-          <div class="left">
-            <div class="logo">
-              <img
-                src="static/images/codeforces_logo.png"
-                alt="Codeforces Logo"
-              />
-            </div>
-            <div class="button-box-p">
-              <a
-                href="https://codeforces.com/profile/69th_zeus"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Codeforces</a
-              >
-            </div>
-          </div>
-          <div class="right">
-            <p>
-              Codeforces is where I challenge myself with tougher problems. It’s
-              not about ratings alone, but about improving in every contest.<br /><br />
-              Rank: Pupil (Rating - 1368)
-            </p>
-          </div>
-        </div>
-        <br /><br />
-      </section>
-      <section id="education">
-        <h2>Education</h2>
-
-        <div class="education-entry">
-          <h4>Bachelor of Technology, Computer Science &amp Engineering</h4>
-          <p class="institution">
-            National Institute of Technology, Uttarakhand
-          </p>
-          <p class="details">
-            Expected Graduation: June 2027<br />
-            Current CGPA: 8.57
-          </p>
-        </div>
-      </section>
-      <section id="resume">
-        <h2>Resume</h2>
-        <p>
-          Here's my resume, You can click it to view in a new tab or Download it
-        </p>
-        <br /><br />
-        <div class="resume-container">
-          <a href="static/Resume.pdf" target="_blank">
-            <img src="static/images/resume.png" alt="A preview of My Resume." />
-          </a>
-        </div>
-        <br />
-        <div class="button-box-p">
-          <a
-            href="Resume.pdf"
-            class="btn-download"
-            download="Ayush_Kumar_Gupta_Resume.pdf"
-          >
-            Download Full Resume (PDF)
-          </a>
-        </div>
-        <br /><br />
-      </section>
-
-      <section id="about">
-        <h2>About Myself</h2>
-        <br />
-        <br />
-        <p>
-          I'm Ayush Kumar Gupta, a Computer Science and Engineering student at
-          the National Institute of Technology, Uttarakhand. My current CGPA is
-          8.57. I have a strong liking for coding and problem solving. I am
-          quite well versed in Machine Learning Algorithms, Artificial
-          Intelligence, Data Science, DSA and Finance. <br />
-          <br />
-          My knowledge is built on a strong foundation in algorithms, reflected
-          in my rank as a Codeforces Pupil. I enjoy solving complex problems
-          like building a credit risk models or implementing the GPT-2 LLM from
-          scratch while also ensuring the solution is as accessible as possible.
-          <br /><br />
-          Beyond the keyboard, I enjoy video editing, building and playing retro
-          games. I am also a two-time CISCE national medalist in boxing, a sport
-          that has taught me the value of resilience and strategy, the two
-          principles I apply to every technical challenge I face.
-        </p>
-      </section>
-      <section id="contact">
-        <h2>Contact Me</h2>
-        <p>
-          Email (Personal):
-          <a
-            href="mailto:ayush5632roxx@email.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            >ayush5632roxx@email.com</a
-          >
-        </p>
-        <p>
-          Email (College):
-          <a
-            href="mailto:bt23cse040@nituk.ac.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            >bt23cse040@nituk.ac.in</a
-          >
-        </p>
-        <p>
-          LinkedIn:
-          <a
-            href="https://www.linkedin.com/in/ayush-gupta-717422332/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Click Here to Open</a
-          >
-        </p>
-      </section>
+  <!-- Chapter select (game-style menu) -->
+  <dialog id="chapter-select" class="select" aria-label="Chapter select">
+    <div class="select-inner">
+      <p class="label">Chapter select <span>↑ ↓ to move · Enter to go · Esc to close</span></p>
+      <ol class="select-list">
+        <li><a href="#top"><span>00</span>Title</a></li>
+        <li><a href="#work"><span>01</span>Work</a></li>
+        <li><a href="#projects"><span>02</span>Projects</a></li>
+        <li><a href="#loadout"><span>03</span>Loadout</a></li>
+        <li><a href="#record"><span>04</span>Record</a></li>
+        <li><a href="#resume"><span>05</span>Resume</a></li>
+        <li><a href="#about"><span>06</span>About</a></li>
+        <li><a href="#contact"><span>07</span>Credits</a></li>
+      </ol>
+      <button class="select-close" type="button">Close <kbd>Esc</kbd></button>
     </div>
-  </body>
+  </dialog>
+
+  <main id="main">
+
+    <!-- ───────────── 00 · Title ───────────── -->
+    <section id="top" class="hero" data-chapter="00" data-title="Title">
+      <div class="slate">
+        <span>Sc 00 / Sh 01</span>
+        <span>Ext. Forest · Dusk</span>
+        <span class="hide-sm">Wide · 2.39 : 1</span>
+        <span class="slate-take">Take 07</span>
+      </div>
+
+      <div class="diorama" aria-hidden="true">
+        <div class="stage">
+          <img class="layer l-sky" src="static/img/hero-sky.webp" alt="" width="1456" height="816" />
+          <img class="layer l-far" src="static/img/hero-far.webp" alt="" width="1456" height="816" />
+          <img class="layer l-knight" src="static/img/hero-knight.webp" alt="" width="1456" height="816" />
+          <img class="layer l-front" src="static/img/hero-front.webp" alt="" width="1456" height="816" />
+        </div>
+        <div class="vignette"></div>
+        <span class="crop c-tl"></span><span class="crop c-tr"></span>
+        <span class="crop c-bl"></span><span class="crop c-br"></span>
+      </div>
+
+      <div class="hero-notes">
+        <h1 class="name">
+          <span class="name-first">Ayush</span>
+          <span class="name-rest">Kumar Gupta</span>
+        </h1>
+
+        <div class="notes">
+          <p class="note-label">Action</p>
+          <p class="lede">
+            Final-year CSE at NIT Uttarakhand. I build LLM pipelines, the eval loops that keep them honest,
+            and tools for AI filmmaking. Right now: AI Filmmaking Intern at Mango Giraffe.
+          </p>
+          <p class="note-label">Dialogue</p>
+          <p class="line">“Design the schema first. Let the eval loop argue with the model.”</p>
+          <div class="cta">
+            <a class="btn btn-ink" href="#projects">See the projects <span aria-hidden="true">→</span></a>
+            <a class="btn btn-paper" href="#resume">Resume</a>
+          </div>
+          <p class="hint hide-sm"><kbd>1</kbd>–<kbd>7</kbd> jump to a chapter · <kbd>M</kbd> chapter select</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 01 · Work ───────────── -->
+    <section id="work" class="chapter" data-chapter="01" data-title="Work">
+      <header class="ch-head">
+        <p class="ch-num">Ch. 01</p>
+        <h2>Work</h2>
+        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 60 3, 120 12, 180 6 S 270 4, 298 8" /></svg>
+      </header>
+
+      <article class="callsheet">
+        <div class="callsheet-meta">
+          <p class="label">Call sheet</p>
+          <h3>Mango Giraffe</h3>
+          <p class="role">AI Filmmaking Intern</p>
+          <p class="dates"><time datetime="2026-04">Apr 2026</time> – Present</p>
+        </div>
+        <ol class="beats">
+          <li><span class="beat-n">01</span><p>Built video generation tools and workflows for AI films, working closely with a well-known South Indian director.</p></li>
+          <li><span class="beat-n">02</span><p>Set up image editing, color grading and video editing workflows so video models give cinematic shots that need minimal post-production.</p></li>
+          <li><span class="beat-n">03</span><p>Created single-shot <strong>3D animation pipelines</strong> for camera control in AI films, using reference-to-video models.</p></li>
+        </ol>
+        <ul class="props" aria-label="Tools">
+          <li>Higgsfield</li><li>HeyGen</li><li>Reference-to-video</li><li>Color grading</li><li>3D camera blocking</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ───────────── 02 · Projects ───────────── -->
+    <section id="projects" class="chapter" data-chapter="02" data-title="Projects">
+      <header class="ch-head">
+        <p class="ch-num">Ch. 02</p>
+        <h2>Projects</h2>
+        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 50 12, 130 2, 190 8 S 260 10, 298 5" /></svg>
+        <p class="ch-sub">Each one is laid out as a storyboard sheet: the panel, then the notes.</p>
+      </header>
+
+      <!-- 02.1 StoryBoard -->
+      <article class="sheet">
+        <p class="sheet-meta"><span>Sheet 02.1</span><span>Nov 2026</span><span class="tag-private">Code private · org-owned</span></p>
+        <div class="sheet-grid">
+          <figure class="panel">
+            <button class="yt" type="button" data-yt="MiuKsVb_Xlw" aria-label="Play the AI Storyboard Generator walkthrough on YouTube (3 min 19 s)">
+              <img src="static/img/poster-storyboard.webp" alt="" width="1280" height="720" loading="lazy" />
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-time">3:19 · walkthrough</span>
+            </button>
+          </figure>
+          <div class="sheet-notes">
+            <h3>AI Storyboard Generator</h3>
+            <p class="sheet-kicker">Screenplay → storyboard → animatic</p>
+            <ul class="ruled">
+              <li>The LLM only writes <strong>schema-checked data</strong>. A fixed engine draws every frame, so bad output gives a warning instead of a broken board.</li>
+              <li>My <strong>self-learning eval loop</strong>: drawing bugs and user fixes land in a 15-category issue catalog, and repeat issues become rules the model loads on its next run. Backed by an eval benchmark and 55 test suites.</li>
+              <li>I planned every model step (script breakdown, shot planning, character sheets, poses), set its expected output and directed <strong>Claude Code</strong> to build it, including an in-app chat agent that edits the board only after you approve.</li>
+            </ul>
+            <ul class="props" aria-label="Stack"><li>Claude API</li><li>TypeScript</li><li>Svelte</li><li>Zod</li><li>Vitest</li><li>Canvas</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02.2 Ad Compliance -->
+      <article class="sheet sheet-flip">
+        <p class="sheet-meta"><span>Sheet 02.2</span><span>Mar 2026</span></p>
+        <div class="sheet-grid">
+          <figure class="panel">
+            <img src="static/img/cover-compliance.webp" alt="Illustration: a film strip under a magnifying glass, with check-marked documents" width="1200" height="672" loading="lazy" />
+          </figure>
+          <div class="sheet-notes">
+            <h3>Azure Multi-Model Ad Compliance Engine</h3>
+            <p class="sheet-kicker">Does this YouTube ad break FTC rules?</p>
+            <ul class="ruled">
+              <li>An end-to-end agentic <strong>RAG pipeline</strong>: takes a YouTube URL, pulls the transcript and on-screen text with Azure Video Indexer (OCR) and audits the ad against FTC guidelines.</li>
+              <li>A <strong>LangGraph</strong> workflow with separate nodes for video processing, retrieval, LLM reasoning and reporting, ending in a structured pass/fail verdict.</li>
+              <li>Azure AI Search holds the FTC guideline PDFs as vectors, and every step is traced in <strong>LangSmith</strong> and Application Insights.</li>
+            </ul>
+            <ul class="props" aria-label="Stack"><li>LangGraph</li><li>LangSmith</li><li>FastAPI</li><li>Azure AI</li><li>Streamlit</li></ul>
+            <p class="links"><a href="https://github.com/69th-zeus/compliance_detector" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02.3 Night shoot: three.js work -->
+    <section class="night" aria-labelledby="night-title" data-chapter="02" data-title="Projects">
+      <img class="night-ridge" src="static/img/hero-far.webp" alt="" width="1456" height="816" loading="lazy" />
+      <div class="night-inner">
+        <p class="night-slate"><span>Sheet 02.3</span><span>Night shoot</span><span>Dec 2026</span></p>
+        <div class="sheet-grid">
+          <figure class="panel panel-night">
+            <button class="yt" type="button" data-yt="KHowEy-rO9g" aria-label="Play the Painterly Knight gameplay video on YouTube (55 s)">
+              <img src="static/img/poster-knight.webp" alt="" width="1280" height="720" loading="lazy" />
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-time">0:55 · gameplay</span>
+            </button>
+          </figure>
+          <div class="sheet-notes">
+            <h3 id="night-title">Painterly Knight <span class="amp">&amp;</span> Anime Forest</h3>
+            <p class="sheet-kicker">Real-time 3D in the browser</p>
+            <ul class="ruled ruled-night">
+              <li>A <strong>WebGPU</strong> game with custom shaders and a painterly Kuwahara filter, an endless seeded world and Jolt physics combat.</li>
+              <li>An anime <strong>cel-shaded look-dev tool</strong> with frame-exact export up to 4K, where the preview and the render match frame for frame.</li>
+            </ul>
+            <ul class="props props-night" aria-label="Stack"><li>three.js</li><li>WebGPU</li><li>TSL shaders</li><li>Jolt Physics</li><li>ffmpeg</li></ul>
+            <p class="links">
+              <a href="https://github.com/69th-zeus/sandbox-game" rel="noopener">Painterly Knight <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/69th-zeus/anime-forest" rel="noopener">Anime Forest <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter-cont" aria-label="More projects" data-chapter="02" data-title="Projects">
+      <!-- 02.4 Heart Disease -->
+      <article class="sheet">
+        <p class="sheet-meta"><span>Sheet 02.4</span><span>Aug 2025 – Mar 2026</span></p>
+        <div class="sheet-grid">
+          <figure class="panel">
+            <img src="static/img/cover-heart.webp" alt="Pencil sketch of a human heart with decision-tree branches growing from it" width="1200" height="672" loading="lazy" />
+          </figure>
+          <div class="sheet-notes">
+            <h3>Heart Disease Prediction with LAD</h3>
+            <p class="sheet-kicker">Logical Analysis of Data, coded from scratch</p>
+            <ul class="ruled">
+              <li>Wrote the <strong>LAD model from scratch</strong>: Decision Tree Binarizer, A-Star feature extraction, eager and lazy prediction.</li>
+              <li>Reached <strong>86% accuracy and 85% F1</strong>, and the model produces human-readable rules people can use to judge heart disease risk.</li>
+            </ul>
+            <ul class="props" aria-label="Stack"><li>Python</li><li>scikit-learn</li><li>pandas</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Archive -->
+      <div class="archive">
+        <h3 class="archive-title">B-sides <span>Earlier work, still worth a look</span></h3>
+        <ol class="archive-list">
+          <li>
+            <a href="https://github.com/69th-zeus/gpt-2" rel="noopener">
+              <span class="a-name">GPT-2 from scratch</span>
+              <span class="a-what">Rebuilt GPT-2 in PyTorch (attention, transformer blocks, positional encodings) and loaded OpenAI’s weights to check it. Followed Raschka’s <em>Build an LLM from Scratch</em>.</span>
+              <span class="a-stack">PyTorch</span><span class="a-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://fundamental-analysis-by-69th-zeus.streamlit.app/" rel="noopener">
+              <span class="a-name">Financial Summary Dashboard</span>
+              <span class="a-what">Type a ticker, get 40+ metrics up to the Piotroski F-Score, with a “Dummy Mode” that explains each one in plain words.</span>
+              <span class="a-stack">Streamlit · live</span><span class="a-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/69th-zeus/credit-risk-model" rel="noopener">
+              <span class="a-name">Credit Risk Model</span>
+              <span class="a-what">Expected Loss (PD × LGD × EAD) over 10,000+ loans; logistic regression, decision tree and XGBoost compared on AUC.</span>
+              <span class="a-stack">scikit-learn · XGBoost</span><span class="a-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://college-recommender-by-69th-zeus.streamlit.app/" rel="noopener">
+              <span class="a-name">JEE College Recommender</span>
+              <span class="a-what">Suggests colleges from a JEE rank and preferences, built on cleaned 2021–2024 admission data.</span>
+              <span class="a-stack">Streamlit · live</span><span class="a-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/69th-zeus/2d-platformer-game" rel="noopener">
+              <span class="a-name">2D Platformer</span>
+              <span class="a-what">A side-scroller in Pygame with movement, collisions, enemies and level design.</span>
+              <span class="a-stack">Pygame</span><span class="a-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ───────────── 03 · Loadout ───────────── -->
+    <section id="loadout" class="chapter" data-chapter="03" data-title="Loadout">
+      <header class="ch-head">
+        <p class="ch-num">Ch. 03</p>
+        <h2>Loadout</h2>
+        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 70 4, 110 11, 170 7 S 250 3, 298 9" /></svg>
+        <p class="ch-sub">Sorted by how hard you can push me on each in an interview.</p>
+      </header>
+
+      <div class="slots">
+        <section class="slot slot-core" aria-labelledby="slot-core">
+          <p class="slot-tier">Tier I</p>
+          <h3 id="slot-core">Core</h3>
+          <p class="slot-desc">Daily drivers. Ask me anything.</p>
+          <ul class="items">
+            <li>Python</li><li>SQL</li><li>pandas</li><li>NumPy</li><li>PyTorch</li><li>scikit-learn</li><li>XGBoost</li>
+            <li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>Vector databases</li><li>LLM evals</li>
+            <li>Structured outputs</li><li>Agentic workflows</li><li>Feature engineering</li><li>Statistics</li>
+          </ul>
+        </section>
+        <section class="slot" aria-labelledby="slot-field">
+          <p class="slot-tier">Tier II</p>
+          <h3 id="slot-field">Field-tested</h3>
+          <p class="slot-desc">Shipped in a real project or at work.</p>
+          <ul class="items">
+            <li>Azure AI Search</li><li>Azure Video Indexer</li><li>LangSmith</li><li>Streamlit</li><li>Java</li>
+            <li>Higgsfield</li><li>HeyGen</li><li>Reference-to-video</li><li>Color grading</li><li>Video editing</li>
+            <li>A/B testing</li><li>Git &amp; GitHub</li><li>Claude Code</li>
+          </ul>
+        </section>
+        <section class="slot slot-learning" aria-labelledby="slot-learning">
+          <p class="slot-tier">Tier III</p>
+          <h3 id="slot-learning">Learning</h3>
+          <p class="slot-desc">Working knowledge, levelling up.</p>
+          <ul class="items">
+            <li>TypeScript</li><li>JavaScript</li><li>Node.js</li><li>Svelte</li><li>three.js</li><li>WebGPU</li><li>Vite</li>
+          </ul>
+        </section>
+      </div>
+      <p class="coursework"><span class="label">Coursework</span> DSA · Operating Systems · DBMS · Networking · Network Security · Software Engineering</p>
+    </section>
+
+    <!-- ───────────── 04 · Record ───────────── -->
+    <section id="record" class="chapter" data-chapter="04" data-title="Record">
+      <header class="ch-head">
+        <p class="ch-num">Ch. 04</p>
+        <h2>Record</h2>
+        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 80 11, 140 3, 200 8 S 270 9, 298 5" /></svg>
+      </header>
+
+      <div class="stats">
+        <article class="stat stat-wide">
+          <p class="label">Education</p>
+          <p class="stat-num">8.45<span>CGPA</span></p>
+          <h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <p>National Institute of Technology, Uttarakhand · <time datetime="2023-08">Aug 2023</time> – <time datetime="2027-06">Jun 2027</time></p>
+        </article>
+        <a class="stat stat-link" href="https://leetcode.com/u/69th_zeus/" rel="noopener">
+          <p class="label">LeetCode <span aria-hidden="true">↗</span></p>
+          <p class="stat-num">383<span>solved</span></p>
+          <p>Contest rating 1560</p>
+        </a>
+        <a class="stat stat-link" href="https://codeforces.com/profile/69th_zeus" rel="noopener">
+          <p class="label">Codeforces <span aria-hidden="true">↗</span></p>
+          <p class="stat-num">1368<span>rating</span></p>
+          <p>Rank: Pupil</p>
+        </a>
+        <article class="stat">
+          <p class="label">Off the keyboard</p>
+          <p class="stat-num">2×<span>medals</span></p>
+          <p>CISCE national medalist in boxing</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── 05 · Resume ───────────── -->
+    <section id="resume" class="chapter" data-chapter="05" data-title="Resume">
+      <header class="ch-head">
+        <p class="ch-num">Ch. 05</p>
+        <h2>Resume</h2>
+        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 4, 120 10, 190 5 S 260 8, 298 6" /></svg>
+      </header>
+
+      <div class="resume">
+        <a class="resume-sheet" href="static/Ayush%20Gupta%20Resume.pdf" target="_blank" rel="noopener" aria-label="Open the resume PDF in a new tab">
+          <img src="static/img/resume-preview.webp" alt="Preview of Ayush Kumar Gupta's one-page resume" width="1240" height="1754" loading="lazy" />
+        </a>
+
+        <div class="resume-side">
+          <p class="lede">One page. Every line on it is something I can talk through in an interview.</p>
+
+          <fieldset class="format">
+            <legend class="label">Format</legend>
+            <label><input type="radio" name="fmt" value="pdf" checked /><span><b>PDF</b> 143 KB</span></label>
+            <label><input type="radio" name="fmt" value="docx" /><span><b>DOCX</b> 554 KB</span></label>
+          </fieldset>
+
+          <a class="btn btn-ink btn-lg" id="resume-dl"
+             href="static/Ayush%20Gupta%20Resume.pdf" download="Ayush_Kumar_Gupta_Resume.pdf"
+             data-pdf="static/Ayush%20Gupta%20Resume.pdf" data-docx="static/Ayush%20Gupta%20Resume.docx">
+            Download <span class="dl-fmt">PDF</span> <span aria-hidden="true">↓</span>
+          </a>
+          <a class="text-link" href="static/Ayush%20Gupta%20Resume.pdf" target="_blank" rel="noopener">Open PDF in a new tab <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 06 · About ───────────── -->
+    <section id="about" class="chapter" data-chapter="06" data-title="About">
+      <header class="ch-head">
+        <p class="ch-num">Ch. 06</p>
+        <h2>About</h2>
+        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 60 10, 140 4, 200 9 S 265 5, 298 8" /></svg>
+      </header>
+
+      <div class="about">
+        <div class="about-text">
+          <p class="lede">I like problems where the hard part is deciding what “right” looks like, before any model is involved.</p>
+          <p>
+            Most of my work starts with research and a schema: what goes in, what should come out, and how I’ll know when it’s wrong.
+            Then I build it with AI coding agents and wrap it in an eval loop that turns every failure into a rule for next time.
+            That habit came from ML, and it carried straight into AI filmmaking.
+          </p>
+          <p>
+            Away from the keyboard I edit video, build and play retro games, and box. I’m a two-time CISCE national medalist,
+            and the ring taught me the same thing debugging does: stay calm, read the pattern, adjust.
+          </p>
+        </div>
+        <figure class="broll">
+          <video src="static/videos/landing_page_guy.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Pixel-art loop of someone coding late at night"></video>
+          <figcaption><span class="label">B-roll</span> An average day</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────── 07 · Credits ───────────── -->
+  <footer id="contact" class="credits" data-chapter="07" data-title="Credits">
+    <div class="credits-inner">
+      <p class="ch-num">Ch. 07</p>
+      <h2>Roll credits</h2>
+      <p class="credits-sub">Hiring for ML, LLM or AI-film work? Email is fastest.</p>
+
+      <dl class="roll">
+        <div><dt>Email</dt><dd><a href="mailto:ayush5632roxx@gmail.com">ayush5632roxx@gmail.com</a></dd></div>
+        <div><dt>College</dt><dd><a href="mailto:bt23cse040@nituk.ac.in">bt23cse040@nituk.ac.in</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ayush-gupta-717422332/" rel="noopener">in/ayush-gupta-717422332</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/69th-zeus" rel="noopener">69th-zeus</a></dd></div>
+        <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@69th_Zeus" rel="noopener">@69th_Zeus</a></dd></div>
+      </dl>
+
+      <p class="fin">
+        <span>© 2026 Ayush Kumar Gupta</span>
+        <span>Illustrations made with image models, art-directed by me.</span>
+        <a href="#top">Back to title <span aria-hidden="true">↑</span></a>
+      </p>
+    </div>
+  </footer>
+
+</body>
 </html>
