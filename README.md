@@ -2,8 +2,8 @@
 
 Live at https://69th-zeus.github.io/portfolio/
 
-A single static page laid out like a film production board: paper, ink and two storyboard pencils.
-No framework or build step: `index.html`, `static/css/site.css` and `static/js/site.js`.
+A single static page with a woodblock-inspired forest diorama, optional Web Audio soundtrack and project showcases.
+No build step: publish the repository root to GitHub Pages.
 
 ## Run locally
 
@@ -18,11 +18,16 @@ Then open http://localhost:8000.
 | Path | What |
 |---|---|
 | `static/img/` | Hero layers, project covers, video posters, resume preview, link-preview card |
-| `static/fonts/` | Big Shoulders Display, Hanken Grotesk, Martian Mono (SIL Open Font License), self-hosted |
+| `static/fonts/` | Big Shoulders, Manrope, Hanken Grotesk, Martian Mono (SIL Open Font License), self-hosted |
+| `static/js/knight.js` | A painted relief model using locally hosted Three.js r169 (MIT) |
 | `static/videos/` | The pixel-art "An average day" loop |
 | `static/Ayush Gupta Resume.*` | The resume the page offers as PDF or DOCX |
 
-Videos play from YouTube and only load when you press play.
+The forest uses compressed layers and a painted knight. On fine-pointer devices with WebGL 2, Three.js loads after the page and adds depth using `relief.png`. The model renders on demand and is skipped for reduced motion and data saving.
+
+Project videos load from YouTube on click. The About loop loads when viewed.
+
+The moon in the Painterly Knight project backdrop uses a color-graded spherical projection of the [three.js example moon texture](https://github.com/mrdoob/three.js/blob/dev/examples/textures/planets/moon_1024.jpg).
 
 ## Keyboard
 

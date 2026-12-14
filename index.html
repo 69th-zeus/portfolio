@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ayush Kumar Gupta · ML, Agentic AI &amp; AI Filmmaking</title>
   <meta name="description" content="Ayush Kumar Gupta, final-year CSE at NIT Uttarakhand. LLM pipelines, self-learning eval loops, and tools for AI filmmaking." />
-  <meta name="theme-color" content="#ECE6DA" />
+  <meta name="theme-color" content="#efe9d9" />
   <link rel="icon" href="static/img/mark.svg" type="image/svg+xml" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ayush Kumar Gupta · ML, Agentic AI & AI Filmmaking" />
   <meta property="og:description" content="LLM pipelines, self-learning eval loops, and tools for AI filmmaking." />
   <meta property="og:url" content="https://69th-zeus.github.io/portfolio/" />
-  <meta property="og:image" content="https://69th-zeus.github.io/portfolio/static/img/og-card.jpg" />
+  <meta property="og:image" content="https://69th-zeus.github.io/portfolio/static/img/forest-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preload" href="static/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="static/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="static/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="static/img/hero-knight.webp" as="image" />
+  <link rel="preload" href="static/img/warrior.webp" as="image" />
   <link rel="stylesheet" href="static/css/site.css" />
   <script src="static/js/site.js" defer></script>
 </head>
@@ -27,26 +28,20 @@
 
   <!-- ───────────── Top bar ───────────── -->
   <header class="topbar">
-    <a class="mark" href="#top" aria-label="Ayush Kumar Gupta, back to top">
-      <span class="mark-box">AKG</span>
-      <span class="mark-sub" aria-hidden="true"><span class="quest-ch">Ch. 00</span> <span class="quest-title">Title</span></span>
-    </a>
+    <a class="mark" href="#top" aria-label="Ayush Kumar Gupta, back to top">AKG<span>.</span></a>
 
-    <nav class="chapters" aria-label="Chapters">
+    <nav class="chapters" aria-label="Main">
       <ol>
-        <li><a href="#work"><kbd>1</kbd>Work</a></li>
-        <li><a href="#projects"><kbd>2</kbd>Projects</a></li>
-        <li><a href="#loadout"><kbd>3</kbd>Loadout</a></li>
-        <li><a href="#record"><kbd>4</kbd>Record</a></li>
-        <li><a href="#resume"><kbd>5</kbd>Resume</a></li>
-        <li><a href="#about"><kbd>6</kbd>About</a></li>
-        <li><a href="#contact"><kbd>7</kbd>Credits</a></li>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#loadout">Skills</a></li>
+        <li><a href="#about">About</a></li>
       </ol>
     </nav>
 
-    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="chapter-select">
-      <span>Chapters</span><kbd>M</kbd>
-    </button>
+    <a class="talk" href="#contact">Let’s talk <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="chapter-select">☰</button>
     <span class="quest-bar" aria-hidden="true"></span>
   </header>
 
@@ -55,14 +50,14 @@
     <div class="select-inner">
       <p class="label">Chapter select <span>↑ ↓ to move · Enter to go · Esc to close</span></p>
       <ol class="select-list">
-        <li><a href="#top"><span>00</span>Title</a></li>
-        <li><a href="#work"><span>01</span>Work</a></li>
+          <li><a href="#top"><span>00</span>Home</a></li>
+          <li><a href="#work"><span>01</span>Experience</a></li>
         <li><a href="#projects"><span>02</span>Projects</a></li>
-        <li><a href="#loadout"><span>03</span>Loadout</a></li>
-        <li><a href="#record"><span>04</span>Record</a></li>
+          <li><a href="#loadout"><span>03</span>Skills</a></li>
+          <li><a href="#record"><span>04</span>Milestones</a></li>
         <li><a href="#resume"><span>05</span>Resume</a></li>
         <li><a href="#about"><span>06</span>About</a></li>
-        <li><a href="#contact"><span>07</span>Credits</a></li>
+          <li><a href="#contact"><span>07</span>Contact</a></li>
       </ol>
       <button class="select-close" type="button">Close <kbd>Esc</kbd></button>
     </div>
@@ -72,45 +67,45 @@
 
     <!-- ───────────── 00 · Title ───────────── -->
     <section id="top" class="hero" data-chapter="00" data-title="Title">
-      <div class="slate">
-        <span>Sc 00 / Sh 01</span>
-        <span>Ext. Forest · Dusk</span>
-        <span class="hide-sm">Wide · 2.39 : 1</span>
-        <span class="slate-take">Take 07</span>
-      </div>
-
-      <div class="diorama" aria-hidden="true">
-        <div class="stage">
-          <img class="layer l-sky" src="static/img/hero-sky.webp" alt="" width="1456" height="816" />
-          <img class="layer l-far" src="static/img/hero-far.webp" alt="" width="1456" height="816" />
-          <img class="layer l-knight" src="static/img/hero-knight.webp" alt="" width="1456" height="816" />
-          <img class="layer l-front" src="static/img/hero-front.webp" alt="" width="1456" height="816" />
+      <div class="forest" aria-hidden="true">
+        <div class="sun"></div>
+        <svg class="flock" viewBox="0 0 500 245" fill="#191915">
+          <defs><path id="crow" d="M0 1C12 0 22 5 25 11Q36 0 56 5C39 7 34 11 29 17L25 16 20 20 21 14Q14 5 0 1Z"/></defs>
+          <use href="#crow" transform="translate(45 155) rotate(-17) scale(.72)"/>
+          <use href="#crow" transform="translate(101 112) rotate(9) scale(.5)"/>
+          <use href="#crow" transform="translate(188 97) rotate(-25) scale(.92)"/>
+          <use href="#crow" transform="translate(275 34) rotate(-10) scale(.48)"/>
+          <use href="#crow" transform="translate(163 153) rotate(18) scale(.4)"/>
+          <use href="#crow" transform="translate(298 108) rotate(-10) scale(.27)"/>
+          <use href="#crow" transform="translate(383 44) rotate(12) scale(.34)"/>
+        </svg>
+        <div class="ridge"></div>
+        <div class="glade"></div>
+        <div class="knight">
+          <img src="static/img/warrior.webp" width="360" height="668" alt="">
+          <canvas></canvas>
         </div>
-        <div class="vignette"></div>
-        <span class="crop c-tl"></span><span class="crop c-tr"></span>
-        <span class="crop c-bl"></span><span class="crop c-br"></span>
+        <div class="ferns"></div>
+        <div class="leaves"></div>
       </div>
 
       <div class="hero-notes">
-        <h1 class="name">
-          <span class="name-first">Ayush</span>
-          <span class="name-rest">Kumar Gupta</span>
-        </h1>
-
-        <div class="notes">
-          <p class="note-label">Action</p>
-          <p class="lede">
-            Final-year CSE at NIT Uttarakhand. I build LLM pipelines, the eval loops that keep them honest,
-            and tools for AI filmmaking. Right now: AI Filmmaking Intern at Mango Giraffe.
-          </p>
-          <p class="note-label">Dialogue</p>
-          <p class="line">“Design the schema first. Let the eval loop argue with the model.”</p>
-          <div class="cta">
-            <a class="btn btn-ink" href="#projects">See the projects <span aria-hidden="true">→</span></a>
-            <a class="btn btn-paper" href="#resume">Resume</a>
-          </div>
-          <p class="hint hide-sm"><kbd>1</kbd>–<kbd>7</kbd> jump to a chapter · <kbd>M</kbd> chapter select</p>
+        <p class="eyebrow">ML Engineer &amp; AI Filmmaker</p>
+        <h1>Ayush<br>Kumar Gupta<span>.</span></h1>
+        <p class="intro">I build agentic AI systems, LLM evaluation pipelines, and creative tools for filmmaking.</p>
+        <div class="cta">
+          <a class="btn btn-ink" href="#projects">View projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a>
+          <a class="btn" href="#resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> Resume</a>
         </div>
+      </div>
+      <div class="hero-base">
+        <div class="social">
+          <a href="https://github.com/69th-zeus" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.07-.67.07-.67 1.11.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.02 1.12a10.5 10.5 0 0 1 5.5 0c2.1-1.42 3.02-1.12 3.02-1.12.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1"/></svg></a>
+          <a href="https://www.linkedin.com/in/ayush-gupta-717422332/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 11v6m0-10v.2M11 17v-6m0 3a3 3 0 0 1 6 0v3" stroke-width="2.4"/></svg></a>
+          <a href="mailto:ayush5632roxx@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+        </div>
+        <a class="scroll" href="#work"><i></i> Scroll to explore</a>
+        <button class="sound" type="button" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button>
       </div>
     </section>
 
@@ -118,13 +113,12 @@
     <section id="work" class="chapter" data-chapter="01" data-title="Work">
       <header class="ch-head">
         <p class="ch-num">Ch. 01</p>
-        <h2>Work</h2>
-        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 60 3, 120 12, 180 6 S 270 4, 298 8" /></svg>
+        <h2>Experience</h2>
       </header>
 
       <article class="callsheet">
         <div class="callsheet-meta">
-          <p class="label">Call sheet</p>
+          <p class="label">Current role</p>
           <h3>Mango Giraffe</h3>
           <p class="role">AI Filmmaking Intern</p>
           <p class="dates"><time datetime="2026-04">Apr 2026</time> – Present</p>
@@ -144,9 +138,7 @@
     <section id="projects" class="chapter" data-chapter="02" data-title="Projects">
       <header class="ch-head">
         <p class="ch-num">Ch. 02</p>
-        <h2>Projects</h2>
-        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 50 12, 130 2, 190 8 S 260 10, 298 5" /></svg>
-        <p class="ch-sub">Each one is laid out as a storyboard sheet: the panel, then the notes.</p>
+        <h2>Selected projects</h2>
       </header>
 
       <!-- 02.1 StoryBoard -->
@@ -197,7 +189,7 @@
 
     <!-- 02.3 Night shoot: three.js work -->
     <section class="night" aria-labelledby="night-title" data-chapter="02" data-title="Projects">
-      <img class="night-ridge" src="static/img/hero-far.webp" alt="" width="1456" height="816" loading="lazy" />
+      <img class="night-ridge" src="static/img/forest.webp" alt="" width="1456" height="816" loading="lazy" />
       <div class="night-inner">
         <p class="night-slate"><span>Sheet 02.3</span><span>Night shoot</span><span>Dec 2026</span></p>
         <div class="sheet-grid">
@@ -292,9 +284,7 @@
     <section id="loadout" class="chapter" data-chapter="03" data-title="Loadout">
       <header class="ch-head">
         <p class="ch-num">Ch. 03</p>
-        <h2>Loadout</h2>
-        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 70 4, 110 11, 170 7 S 250 3, 298 9" /></svg>
-        <p class="ch-sub">Sorted by how hard you can push me on each in an interview.</p>
+        <h2>Skills</h2>
       </header>
 
       <div class="slots">
@@ -334,8 +324,7 @@
     <section id="record" class="chapter" data-chapter="04" data-title="Record">
       <header class="ch-head">
         <p class="ch-num">Ch. 04</p>
-        <h2>Record</h2>
-        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 80 11, 140 3, 200 8 S 270 9, 298 5" /></svg>
+        <h2>Education &amp; milestones</h2>
       </header>
 
       <div class="stats">
@@ -368,7 +357,6 @@
       <header class="ch-head">
         <p class="ch-num">Ch. 05</p>
         <h2>Resume</h2>
-        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 4, 120 10, 190 5 S 260 8, 298 6" /></svg>
       </header>
 
       <div class="resume">
@@ -399,13 +387,12 @@
     <section id="about" class="chapter" data-chapter="06" data-title="About">
       <header class="ch-head">
         <p class="ch-num">Ch. 06</p>
-        <h2>About</h2>
-        <svg class="pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 60 10, 140 4, 200 9 S 265 5, 298 8" /></svg>
+        <h2>About me</h2>
       </header>
 
       <div class="about">
         <div class="about-text">
-          <p class="lede">I like problems where the hard part is deciding what “right” looks like, before any model is involved.</p>
+          <p class="lede">I’m a final-year CSE student at NIT Uttarakhand. I like problems where the hard part is deciding what “right” looks like, before any model is involved.</p>
           <p>
             Most of my work starts with research and a schema: what goes in, what should come out, and how I’ll know when it’s wrong.
             Then I build it with AI coding agents and wrap it in an eval loop that turns every failure into a rule for next time.
@@ -417,7 +404,7 @@
           </p>
         </div>
         <figure class="broll">
-          <video src="static/videos/landing_page_guy.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Pixel-art loop of someone coding late at night"></video>
+          <video src="static/videos/landing_page_guy.mp4" controls muted loop playsinline preload="none" aria-label="Pixel-art loop of someone coding late at night"></video>
           <figcaption><span class="label">B-roll</span> An average day</figcaption>
         </figure>
       </div>
@@ -428,7 +415,7 @@
   <footer id="contact" class="credits" data-chapter="07" data-title="Credits">
     <div class="credits-inner">
       <p class="ch-num">Ch. 07</p>
-      <h2>Roll credits</h2>
+      <h2>Let’s talk<span>.</span></h2>
       <p class="credits-sub">Hiring for ML, LLM or AI-film work? Email is fastest.</p>
 
       <dl class="roll">
@@ -442,7 +429,7 @@
       <p class="fin">
         <span>© 2026 Ayush Kumar Gupta</span>
         <span>Illustrations made with image models, art-directed by me.</span>
-        <a href="#top">Back to title <span aria-hidden="true">↑</span></a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </p>
     </div>
   </footer>

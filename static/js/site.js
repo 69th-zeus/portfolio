@@ -1,46 +1,105 @@
-/* The Production Board · small, dependency-free behaviour layer.
-   Everything here is progressive: the page reads and works without it. */
+/* Portfolio interactions */
 (() => {
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer = window.matchMedia("(pointer: fine)");
-
-  /* ---------- 1. Hero diorama: pointer tilt + scroll parallax ---------- */
-  const diorama = document.querySelector(".diorama");
-  if (diorama) {
-    const target = { x: 0, y: 0 };
-    const now = { x: 0, y: 0, s: 0 };
-    let raf = 0;
-
-    const tick = () => {
-      now.x += (target.x - now.x) * 0.08;
-      now.y += (target.y - now.y) * 0.08;
-      const r = diorama.getBoundingClientRect();
-      const s = Math.min(Math.max(-r.top / r.height, 0), 1);
-      now.s += (s - now.s) * 0.2;
-      diorama.style.setProperty("--mx", now.x.toFixed(4));
-      diorama.style.setProperty("--my", now.y.toFixed(4));
-      diorama.style.setProperty("--sy", now.s.toFixed(4));
-      const settled = Math.abs(target.x - now.x) < 0.001 && Math.abs(target.y - now.y) < 0.001 && Math.abs(s - now.s) < 0.001;
-      raf = settled ? 0 : requestAnimationFrame(tick);
-    };
-    const kick = () => { if (!raf && !reduceMotion.matches) raf = requestAnimationFrame(tick); };
-
-    window.addEventListener("pointermove", (e) => {
-      if (!finePointer.matches) return;
-      target.x = (e.clientX / window.innerWidth) * 2 - 1;
-      target.y = (e.clientY / window.innerHeight) * 2 - 1;
-      kick();
-    }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => { target.x = 0; target.y = 0; kick(); });
-    window.addEventListener("scroll", kick, { passive: true });
+  const forest = document.querySelector(".forest");
+  const knight = forest.querySelector(".knight");
+  let x = 0, y = 0, targetX = 0, targetY = 0, frame, render;
+  let visible = true;
+  const leaves = forest.querySelector(".leaves");
+  for (let i = 0; i < 28; i++) {
+    const dot = document.createElement("i");
+    dot.style.left = `${48 + Math.random()*57}%`;
+    dot.style.top = `${Math.random()*78+11}%`;
+    dot.style.animationDelay = `${-Math.random()*22}s`;
+    dot.style.scale = .25 + Math.random();
+    dot.style.rotate = `${Math.random()*180}deg`;
+    leaves.append(dot);
   }
 
-  /* ---------- 2. Chapters: active nav, tracker, pencil underline ---------- */
+  function draw() {
+    frame = 0;
+    if (!visible) return;
+    x += (targetX-x)*.12;
+    y += (targetY-y)*.12;
+    forest.style.setProperty("--x", x);
+    forest.style.setProperty("--y", y);
+    forest.style.setProperty("--scroll", Math.min(1,scrollY/innerHeight));
+    render?.(x,y);
+    if (Math.abs(x-targetX)+Math.abs(y-targetY) > .002) requestDraw();
+  }
+  function requestDraw() {
+    if (!frame && visible && !reduceMotion.matches) frame = requestAnimationFrame(draw);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    forest.classList.toggle("paused", !visible);
+    requestDraw();
+  }).observe(forest);
+  window.addEventListener("pointermove", event => {
+    if (!visible || event.pointerType !== "mouse") return;
+    targetX = event.clientX/innerWidth*2-1;
+    targetY = event.clientY/innerHeight*2-1;
+    requestDraw();
+  }, {passive:true});
+  window.addEventListener("scroll", requestDraw, {passive:true});
+
+  // Keep the painted cutout until the relief model is ready to draw.
+  window.addEventListener("load", async () => {
+    if (reduceMotion.matches || navigator.connection?.saveData || !matchMedia("(pointer:fine)").matches) return;
+    const canvas = knight.querySelector("canvas");
+    const context = canvas.getContext("webgl2", {alpha:true, antialias:true});
+    if (!context) return;
+    try {
+      const {create} = await import("./knight.js");
+      render = await create(canvas,context,knight.querySelector("img"));
+      render(x,y);
+      knight.classList.add("live");
+      canvas.addEventListener("webglcontextlost", () => {
+        render = null;
+        knight.classList.remove("live");
+      });
+    } catch {
+      knight.classList.remove("live");
+    }
+  }, {once:true});
+
+  // A slow, detuned ambient chord. Audio is created only on request.
+  const sound = document.querySelector(".sound");
+  let audio, master, suspendTimer;
+  sound.addEventListener("click", () => {
+    if (!audio) {
+      audio = new AudioContext();
+      master = audio.createGain();
+      master.gain.value = 0;
+      master.connect(audio.destination);
+      [110, 164.81, 220.35, 261.63, 329.63, 493.88].forEach((hz, i) => {
+        const voice = audio.createOscillator();
+        const volume = audio.createGain();
+        const wave = audio.createOscillator();
+        const depth = audio.createGain();
+        voice.frequency.value = hz;
+        wave.frequency.value = .038 + i * .014;
+        volume.gain.value = .09 / (i + 1);
+        depth.gain.value = volume.gain.value * .95;
+        wave.connect(depth).connect(volume.gain);
+        voice.connect(volume).connect(master);
+        wave.start();
+        voice.start();
+      });
+    }
+    const on = sound.getAttribute("aria-pressed") !== "true";
+    clearTimeout(suspendTimer);
+    if (on) audio.resume();
+    else suspendTimer = setTimeout(() => audio.suspend(), 450);
+    master.gain.setTargetAtTime(on ? .65 : 0, audio.currentTime, on ? .6 : .05);
+    sound.setAttribute("aria-pressed", String(on));
+    sound.querySelector("span").textContent = on ? "Sound on" : "Sound off";
+  });
+
+  /* ---------- 2. Navigation and reading progress ---------- */
   const navLinks = [...document.querySelectorAll(".chapters a")];
-  const questCh = document.querySelector(".quest-ch");
-  const questTitle = document.querySelector(".quest-title");
   const chapters = [...document.querySelectorAll("[data-chapter]")];
 
   const setActive = (el) => {
@@ -50,30 +109,20 @@
       if (a.getAttribute("href") === `#${id}`) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
     });
-    if (questCh) {
-      questCh.textContent = `Ch. ${ch}`;
-      questTitle.textContent = el.dataset.title;
-    }
   };
 
   if ("IntersectionObserver" in window) {
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) setActive(e.target); });
-    }, { rootMargin: "-45% 0px -50% 0px" });
+    }, { rootMargin: "-20% 0px -70% 0px" });
     chapters.forEach((c) => spy.observe(c));
 
-    const reveal = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("is-in"); reveal.unobserve(e.target); }
-      });
-    }, { threshold: 0.6 });
-    document.querySelectorAll(".ch-head").forEach((h) => reveal.observe(h));
-  } else {
-    document.documentElement.classList.add("no-js");
   }
 
   const bar = document.querySelector(".quest-bar");
+  const header = document.querySelector(".topbar");
   const progress = () => {
+    header.classList.toggle("compact", window.scrollY > 36);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     bar?.style.setProperty("--p", max > 0 ? (window.scrollY / max).toFixed(4) : 0);
   };
@@ -117,7 +166,7 @@
     if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
     if (dialog?.open) return;
     if (/^[1-7]$/.test(e.key)) {
-      const link = navLinks[Number(e.key) - 1];
+      const link = selectLinks[Number(e.key)];
       if (link) { e.preventDefault(); jumpTo(link.getAttribute("href").slice(1)); }
     } else if (e.key === "m" || e.key === "M") {
       e.preventDefault();
@@ -157,7 +206,7 @@
   const broll = document.querySelector(".broll video");
   if (broll) {
     if (reduceMotion.matches) broll.removeAttribute("autoplay"), broll.pause();
-    if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    if ("IntersectionObserver" in window && !reduceMotion.matches && !navigator.connection?.saveData) {
       new IntersectionObserver(([e]) => { e.isIntersecting ? broll.play().catch(() => {}) : broll.pause(); }).observe(broll);
     }
   }
